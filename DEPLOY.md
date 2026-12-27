@@ -1,5 +1,14 @@
 # نشر FOOTBALL IQ مجانًا (بدون كارت بنك)
 
+## المنشور فعليًا
+
+- **https://football-iq-s7zq.onrender.com/** — Render Free (Virginia US East)، نشر من Public Git Repository: `https://github.com/beshoy-zkria/football-iq`
+- Build: Docker تلقائي (بيكتشف الـDockerfile)، مدة أول نشر ٣١ ثانية.
+- ملاحظات: بينام بعد ~١٥ دقيقة خمول؛ القرص مؤقت (المحادثات/التوقعات/سجل الدقة بيضيعوا مع إعادة التشغيل، وبيانات المباريات بتتبني عند الإقلاع).
+- طرق اتجربت واتقفلت: Hugging Face (Docker Spaces بقت محتاجة PRO مدفوع)، Vercel (طلب تحقق برقم موبايل).
+
+## الطرق البديلة
+
 المشروع جاهز للنشر: `Dockerfile` + `start.sh` + `render.yaml` + `Procfile`.
 القاعدة **بتتبني تلقائيًا عند الإقلاع** من ملفات `data/raw/` (٤٠ ملف، ~٧ ميجا)،
 فالاستضافات ذات القرص المؤقت مش مشكلة: كل إعادة تشغيل بتعيد البناء في ثوانٍ.
