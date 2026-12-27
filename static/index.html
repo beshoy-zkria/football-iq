@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FOOTBALL IQ ⚽ — اسأل عن أي مباراة… ودع الأرقام تتحدث</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">⚽</div>
+      <div>
+        <div class="brand-name">FOOTBALL <span>IQ</span></div>
+        <div class="brand-sub">Don’t Guess. Analyze the Game.</div>
+      </div>
+    </div>
+
+    <button class="new-chat" id="newChat">＋ محادثة جديدة</button>
+
+    <nav class="nav" id="nav">
+      <a href="#/chat" data-view="chat" class="active">💬 المحادثة الذكية</a>
+      <a href="#/today" data-view="today">📅 مباريات اليوم</a>
+      <a href="#/predictions" data-view="predictions">🎯 مركز التوقعات</a>
+      <a href="#/leagues" data-view="leagues">🏆 الدوريات</a>
+      <a href="#/my" data-view="my">🗂️ تحليلاتي</a>
+      <a href="#/accuracy" data-view="accuracy">📊 مركز الدقة</a>
+      <a href="#/admin" data-view="admin">⚙️ الإدارة</a>
+    </nav>
+
+    <div class="conv-title">المحادثات السابقة</div>
+    <div class="conversations" id="conversations"></div>
+
+    <div class="sidebar-foot" id="sidebarFoot">…</div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="topbar">
+      <button class="burger" id="burger">☰</button>
+      <div class="topbar-title" id="viewTitle">المحادثة الذكية</div>
+      <div class="data-pill" id="dataPill" title="آخر تحديث للبيانات">…</div>
+    </div>
+
+    <!-- ============ CHAT ============ -->
+    <section class="view" id="view-chat">
+      <div class="chat-wrap">
+        <div class="hero" id="hero">
+          <h1>FOOTBALL <span>IQ</span> ⚽</h1>
+          <p class="tagline">«اسأل عن أي مباراة… ودع الأرقام تتحدث.»</p>
+          <p class="hero-note">محرك احتمالات حقيقي (Poisson + Elo + xG) على نتائج فعلية — مش تخمين لغوي.</p>
+          <div class="suggestions" id="suggestions">
+            <button data-q="حلل مباراة ريال مدريد وبرشلونة">حلل مباراة ريال مدريد وبرشلونة</button>
+            <button data-q="توقع نتيجة مباراة ليفربول ومانشستر سيتي">توقع نتيجة ليفربول ومانشستر سيتي</button>
+            <button data-q="مباريات اليوم">مباريات اليوم</button>
+            <button data-q="مباريات بكرة">مباريات بكرة</button>
+            <button data-q="هل الفريقان هيسجلوا؟ مانشستر سيتي وأرسنال">هل الفريقان هيسجلوا؟</button>
+            <button data-q="ترتيب الدوري الإسباني">ترتيب الدوري الإسباني</button>
+            <button data-q="فورم ليفربول">فورم ليفربول</button>
+            <button data-q="دقة التوقعات">دقة التوقعات</button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+
+        <form class="composer" id="composer">
+          <textarea id="input" rows="1" placeholder="اكتب سؤالك… مثال: حلل مباراة الأهلي والزمالك أو ليفربول ومانشستر سيتي"></textarea>
+          <button type="submit" id="sendBtn" title="ابعت">➤</button>
+        </form>
+        <div class="composer-note">الأرقام محسوبة من نتائج حقيقية. التوقعات احتمالات إحصائية، مش ضمان.</div>
+      </div>
+    </section>
+
+    <!-- ============ TODAY / PREDICTIONS ============ -->
+    <section class="view hidden" id="view-today">
+      <div class="section-head">
+        <h2>مباريات اليوم</h2>
+        <div class="segmented" id="todayToggle">
+          <button data-day="today" class="active">اليوم</button>
+          <button data-day="tomorrow">بكرة</button>
+        </div>
+      </div>
+      <div class="filters" id="todayFilters"></div>
+      <div id="todayCards"><div class="empty">جاري التحميل…</div></div>
+    </section>
+
+    <section class="view hidden" id="view-predictions">
+      <div class="section-head">
+        <h2>مركز التوقعات</h2>
+        <div class="segmented" id="predToggle">
+          <button data-day="today" class="active">اليوم</button>
+          <button data-day="tomorrow">بكرة</button>
+        </div>
+      </div>
+      <p class="muted">مرتبة حسب مستوى الثقة. كل توقع بيتقفل قبل بداية المباراة ويتقيّم بعد النتيجة.</p>
+      <div id="predCards"><div class="empty">جاري التحميل…</div></div>
+    </section>
+
+    <!-- ============ LEAGUES ============ -->
+    <section class="view hidden" id="view-leagues">
+      <div class="section-head"><h2>الدوريات</h2></div>
+      <div class="league-grid" id="leagueGrid"></div>
+      <div id="standingsBox"></div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section class="view hidden" id="view-team">
+      <div class="section-head"><h2 id="teamTitle">تحليل فريق</h2></div>
+      <div id="teamBox"><div class="empty">جاري التحميل…</div></div>
+    </section>
+
+    <!-- ============ MY ANALYSIS ============ -->
+    <section class="view hidden" id="view-my">
+      <div class="section-head"><h2>تحليلاتي</h2></div>
+      <p class="muted">كل محادثة بتتحفظ هنا، وتقدر ترجع لأي تحليل عملته قبل كده.</p>
+      <div class="list" id="myList"></div>
+    </section>
+
+    <!-- ============ ACCURACY ============ -->
+    <section class="view hidden" id="view-accuracy">
+      <div class="section-head"><h2>مركز الدقة</h2></div>
+      <h3 class="sub">التوقعات الحية (بتتثبت قبل المباراة وبتتقيّم بعد النتيجة)</h3>
+      <div class="stat-grid" id="accStats"></div>
+      <div id="accBacktest"></div>
+      <div id="accLeagues"></div>
+      <h3 class="sub">آخر التوقعات المسوّاة</h3>
+      <div class="table-wrap"><table id="accTable"></table></div>
+    </section>
+
+    <!-- ============ ADMIN ============ -->
+    <section class="view hidden" id="view-admin">
+      <div class="section-head"><h2>لوحة الإدارة</h2></div>
+      <div class="stat-grid" id="adminCounts"></div>
+      <div class="panel">
+        <h3>مصادر البيانات</h3>
+        <div class="table-wrap"><table id="providersTable"></table></div>
+        <div class="row-actions">
+          <button class="btn" id="refreshData">تحديث البيانات الآن</button>
+          <button class="btn ghost" id="syncProviders">مزامنة المزوّدين (لو فيه مفتاح)</button>
+          <button class="btn ghost" id="lockPreds">تثبيت توقعات الأيام القادمة</button>
+          <button class="btn ghost" id="settlePreds">تسوية التوقعات المنتهية</button>
+        </div>
+        <div id="adminNote" class="muted small"></div>
+      </div>
+      <div class="panel">
+        <h3>استهلاك الـAPI وأخطاء النظام</h3>
+        <div class="table-wrap"><table id="usageTable"></table></div>
+        <div class="table-wrap"><table id="errorsTable"></table></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

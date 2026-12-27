@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: football-iq
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: FOOTBALLIQ_DB
+        value: /app/data/footballiq.db
+      - key: FOOTBALLIQ_JOURNAL
+        value: delete
+    healthCheckPath: /api/health
