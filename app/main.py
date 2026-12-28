@@ -354,4 +354,28 @@ def index():
 
 @app.get("/favicon.ico")
 def favicon():
-    return JSONResponse({"ok": True})
+    return FileResponse(config.STATIC_DIR / "icons" / "favicon.ico", media_type="image/x-icon")
+
+
+# ---------------- PWA (تثبيت على الشاشة الرئيسية) ----------------
+@app.get("/manifest.webmanifest", include_in_schema=False)
+def manifest():
+    return FileResponse(
+        config.STATIC_DIR / "manifest.webmanifest",
+        media_type="application/manifest+json",
+    )
+
+
+@app.get("/apple-touch-icon.png", include_in_schema=False)
+def apple_touch_icon():
+    return FileResponse(config.STATIC_DIR / "icons" / "apple-touch-icon.png", media_type="image/png")
+
+
+@app.get("/apple-touch-icon-precomposed.png", include_in_schema=False)
+def apple_touch_icon_precomposed():
+    return FileResponse(config.STATIC_DIR / "icons" / "apple-touch-icon.png", media_type="image/png")
+
+
+@app.get("/service-worker.js", include_in_schema=False)
+def service_worker():
+    return FileResponse(config.STATIC_DIR / "sw.js", media_type="application/javascript")

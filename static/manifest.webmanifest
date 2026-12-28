@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "FOOTBALL IQ — تحليل مباريات كورة بالأرقام",
+  "short_name": "FOOTBALL IQ",
+  "description": "اسأل عن أي مباراة بالعربي وخُد تحليل بالأرقام: احتمالات النتيجة، الأهداف المتوقعة، الركنيات والكروت، ومستوى الثقة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/#/chat",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#060b18",
+  "theme_color": "#060b18",
+  "categories": ["sports", "utilities"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/static/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/static/icons/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}

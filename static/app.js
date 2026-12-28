@@ -476,3 +476,10 @@ window.addEventListener("hashchange", route);
 loadMeta();
 loadConversations();
 route();
+
+/* ---------------- PWA: تسجيل الـservice worker (بدون كاش) ---------------- */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js").catch(() => {});
+  });
+}
